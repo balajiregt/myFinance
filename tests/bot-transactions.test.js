@@ -70,8 +70,10 @@ test('the overrides key syncs; bot keys and the local cache never do', () => {
   assert.ok(!html.includes('accounts.google.com/gsi'));
 });
 
-test('app and VPS bot share one definition of "not spending"', { skip: !fs.existsSync(path.join(__dirname, '..', 'outputs/finfolio-vps/scripts/spending.py')) }, () => {
-  const py = fs.readFileSync(path.join(__dirname, '..', 'outputs/finfolio-vps/scripts/spending.py'), 'utf8');
+// The bot's code lives in the finfolio-agent repository, checked out beside this one.
+const botSpending = path.join(process.env.FINFOLIO_TEST_SCRIPTS || path.join(__dirname, '..', '..', 'finfolio-agent', 'bot', 'scripts'), 'spending.py');
+test('app and VPS bot share one definition of "not spending"', { skip: !fs.existsSync(botSpending) }, () => {
+  const py = fs.readFileSync(botSpending, 'utf8');
   const set = py.match(/NOT_SPENDING = \{([^}]*)\}/)[1].split(',').map(x => x.trim().replace(/"/g, '')).filter(Boolean).sort();
   assert.deepEqual(set, [...B.NOT_SPENDING].sort());
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'assets/finance-core.js'), 'utf8'), new RegExp(B.NOT_SPENDING.map(c => `'${c}'`).join(',')));

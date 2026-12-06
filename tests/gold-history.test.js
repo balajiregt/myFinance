@@ -51,7 +51,8 @@ test('app duty default follows the schedule and a saved value wins', () => {
   const run = saved => new Function('localStorage', 'GoldHistory', 'FinanceCore', fn + ';return goldDutyPct();')({ getItem: () => saved }, G, { day: () => T });
   assert.deepEqual([null, '0', '12.5', 'x', '99'].map(run), [15, 0, 12.5, 15, 15]);
 });
-const py = path.join(__dirname, '../outputs/finfolio-vps/scripts/gold_history.py');
+// The bot's code lives in the finfolio-agent repository, checked out beside this one.
+const py = path.join(process.env.FINFOLIO_TEST_SCRIPTS || path.join(__dirname, '..', '..', 'finfolio-agent', 'bot', 'scripts'), 'gold_history.py');
 test('app and bot share duty, limits and default', { skip: !fs.existsSync(py) }, () => {
   const s = fs.readFileSync(py, 'utf8');
   assert.deepEqual([...s.match(/DUTY = \[(.*)\]/)[1].matchAll(/"([\d-]+)", ([\d.]+)/g)].map(m => [m[1], +m[2]]), G.DUTY);
