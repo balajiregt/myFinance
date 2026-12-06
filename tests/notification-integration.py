@@ -2,7 +2,7 @@
 import json, os, runpy, sys, unittest
 from pathlib import Path
 from unittest.mock import patch
-base=Path(os.environ.get('FINFOLIO_TEST_SCRIPTS',Path(__file__).resolve().parents[1]/'outputs/finfolio-vps/scripts'))
+base=Path(os.environ.get('FINFOLIO_TEST_SCRIPTS',Path(__file__).resolve().parents[2]/'finfolio-agent/bot/scripts'))
 sys.path.insert(0,str(base))
 import lib
 
